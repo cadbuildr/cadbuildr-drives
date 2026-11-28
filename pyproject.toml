@@ -1,0 +1,39 @@
+[project]
+name = "cadbuildr-drives"
+version = "0.1.0"
+description = "Power transmission library for CADbuildr: timing belts and pulleys (GT2, HTD, T, MXL/XL/L) with real tooth profiles, ISO 606 roller chain and sprockets, V-belt sheaves, couplings, keyed shafts and collars, drive assemblies and calculators"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10.0,<4.0.0"
+authors = [
+    {name = "CADbuildr Team"},
+]
+dependencies = [
+    "cadbuildr-foundation>=0.3.0,<0.4.0",
+    "cadbuildr-stdlib>=0.5.0,<0.6.0",
+]
+
+# Library discovery (cadbuildr.foundation.library): id = import root.
+[project.entry-points."cadbuildr.libraries"]
+drives = "cadbuildr.drives"
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+]
+
+[tool.pytest.ini_options]
+testpaths = [
+    "tests",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = [
+    "cadbuildr",
+]
+
+[build-system]
+requires = [
+    "hatchling>=1.27.0",
+]
+build-backend = "hatchling.build"
